@@ -843,63 +843,7 @@ function setupTerminal() {
     // Always use fallback terminal for localhost
     setupFallbackTerminal();
     
-    console.log('Terminal class available, initializing...');
-    
-    // Clear any existing content
-    terminalElement.innerHTML = '';
-    
-    try {
-        // Initialize xterm.js terminal
-        terminal = new Terminal({
-            cursorBlink: true,
-            fontSize: 14,
-            fontFamily: 'Consolas, "Courier New", monospace',
-            theme: {
-                background: '#000000',
-                foreground: '#00ff00',
-                cursor: '#ffffff',
-                selection: '#264f78'
-            },
-            cols: 80,
-            rows: 24
-        });
-        
-        console.log('Terminal instance created');
-        
-        // Initialize fit addon if available
-        if (typeof FitAddon !== 'undefined') {
-            fitAddon = new FitAddon.FitAddon();
-            terminal.loadAddon(fitAddon);
-            console.log('FitAddon loaded');
-        }
-        
-        // Open terminal in the container
-        terminal.open(terminalElement);
-        console.log('Terminal opened');
-        
-        // Write initial message
-        terminal.writeln('\x1b[32mCodeSynq Terminal Ready\x1b[0m');
-        terminal.writeln('\x1b[36mPress F5 to run your code\x1b[0m');
-        
-        // Fit terminal to container
-        if (fitAddon) {
-            setTimeout(() => {
-                fitAddon.fit();
-                console.log('Terminal fitted');
-            }, 100);
-        }
-        
-        // Handle terminal resize
-        window.addEventListener('resize', () => {
-            if (fitAddon) fitAddon.fit();
-        });
-        
-        console.log('Xterm.js terminal initialized successfully');
-        
-    } catch (error) {
-        console.error('Error initializing xterm.js:', error);
-        setupFallbackTerminal();
-    }
+
 }
 
 function setupFallbackTerminal() {
